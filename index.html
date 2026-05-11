@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탱자 - 작가를 위한 창작 도구</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-brand-orange { background-color: #FFB338; }
+        .text-brand-orange { color: #FFB338; }
+        .bg-brand-green { background-color: #4C9141; }
+        .border-brand-green { border-color: #4C9141; }
+        
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link:hover { color: #4C9141; }
+        
+        .hero-pattern {
+            background-color: #FFB338;
+            background-image: radial-gradient(#ffc86e 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        .tool-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tool-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Drawer Transition */
+        #side-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-open #side-menu {
+            transform: translateX(0);
+        }
+        #menu-backdrop {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-[#FFFDF9] text-gray-900">
+
+    <!-- Backdrop -->
+    <div id="menu-backdrop" class="fixed inset-0 bg-black/40 z-[60] hidden opacity-0 transition-opacity" onclick="toggleMenu()"></div>
+
+    <!-- Side Menu Drawer -->
+    <div id="side-menu" class="fixed top-0 right-0 h-full w-[300px] bg-white z-[70] shadow-2xl translate-x-full flex flex-col">
+        <div class="p-6 flex justify-between items-center border-b border-orange-50">
+            <span class="text-xl font-black text-brand-orange">MENU</span>
+            <button onclick="toggleMenu()" class="p-2 hover:bg-orange-50 rounded-full transition-colors text-gray-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-6 space-y-8">
+            <!-- Category: 소개 -->
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">소개</h3>
+                <div class="space-y-1">
+                    <a href="#team" onclick="toggleMenu()" class="block py-3 px-4 rounded-xl hover:bg-orange-50 font-bold text-gray-700 transition-colors">팀 소개</a>
+                    <a href="#members" onclick="toggleMenu()" class="block py-3 px-4 rounded-xl hover:bg-orange-50 font-bold text-gray-700 transition-colors">멤버 소개</a>
+                    <a href="#learning" onclick="toggleMenu()" class="block py-3 px-4 rounded-xl hover:bg-orange-50 font-bold text-gray-700 transition-colors text-brand-green">학습지 소개 🍀</a>
+                </div>
+            </div>
+
+            <!-- Category: 도구 -->
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">도구</h3>
+                <div class="space-y-1">
+                    <a href="#tools" onclick="toggleMenu()" class="block py-3 px-4 rounded-xl hover:bg-orange-50 font-bold text-gray-700 transition-colors flex justify-between items-center">
+                        카라만다린 <span class="text-[10px] bg-orange-100 text-brand-orange px-2 py-0.5 rounded">AI</span>
+                    </a>
+                    <a href="#tools" onclick="toggleMenu()" class="block py-3 px-4 rounded-xl hover:bg-orange-50 font-bold text-gray-700 transition-colors flex justify-between items-center">
+                        만다린 <span class="text-[10px] bg-green-100 text-brand-green px-2 py-0.5 rounded">SPEED</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Category: 기타 -->
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">기타</h3>
+                <div class="space-y-1">
+                    <a href="#suggestions" onclick="toggleMenu()" class="block py-3 px-4 rounded-xl hover:bg-orange-50 font-bold text-gray-700 transition-colors">건의함</a>
+                </div>
+            </div>
+            
+            <!-- Category: SNS -->
+            <div>
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">SOCIAL</h3>
+                <div class="flex gap-4 px-4">
+                    <a href="#" target="_blank" class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#E1306C] hover:bg-pink-50 transition-all" title="Instagram">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" target="_blank" class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400 hover:text-[#FF0000] hover:bg-red-50 transition-all" title="YouTube">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 border-t border-orange-50 bg-orange-50/30">
+            <p class="text-xs text-gray-400 leading-relaxed font-medium">작가의 앞길을 밝히는 팀 탱자. 언제든 의견을 들려주세요!</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- 로고 및 팀 이름 클릭 시 홈으로 이동 -->
+            <a href="#home" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <div class="w-8 h-8 bg-brand-green rounded-lg flex items-center justify-center">
+                    <span class="text-white text-xs">🍀</span>
+                </div>
+                <span class="text-2xl font-black tracking-tighter text-gray-900">탱자.</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-700">
+                <a href="#home" class="nav-link">홈</a>
+                <a href="#team" class="nav-link">팀 탱자</a>
+                <div class="relative group">
+                    <button class="nav-link flex items-center gap-1 font-bold">도구 모음 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="absolute right-0 mt-2 w-56 bg-white border border-orange-100 rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden">
+                        <div class="p-2">
+                            <a href="#tools" class="block px-4 py-3 hover:bg-orange-50 rounded-xl transition-colors">
+                                <span class="block text-sm font-bold text-gray-900">카라만다린</span>
+                                <span class="text-xs text-gray-500">웹소설 집필 AI 도우미</span>
+                            </a>
+                            <a href="#tools" class="block px-4 py-3 hover:bg-orange-50 rounded-xl transition-colors">
+                                <span class="block text-sm font-bold text-gray-900">만다린</span>
+                                <span class="text-xs text-gray-500">집필 속도 강화 도구</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Toggle Button -->
+            <button onclick="toggleMenu()" class="p-2 text-gray-600 hover:bg-orange-50 rounded-xl transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern pt-40 pb-24 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+            <div class="mb-8 inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
+                <span class="text-brand-green">🍀</span>
+                <span class="text-xs font-bold text-gray-700 tracking-wider">TEAM TAEJA PRESENTS</span>
+            </div>
+            <h1 class="text-5xl md:text-8xl font-black text-white mb-8 leading-tight drop-shadow-sm">
+                앞만 보고 가세요.<br>탱자가 돕습니다.
+            </h1>
+            <p class="max-w-2xl text-lg md:text-xl text-white/90 font-medium leading-relaxed mb-12">
+                당신의 집필 속도를 책임질 든든한 도우미들.<br>
+                복잡한 생각은 접어두고 오직 이야기에만 몰입하세요.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6">
+                <a href="#tools" class="px-10 py-5 bg-white text-brand-orange rounded-full font-black text-lg hover:scale-105 transition-transform shadow-xl">도구 시작하기</a>
+                <a href="#team" class="px-10 py-5 bg-brand-green text-white rounded-full font-black text-lg hover:scale-105 transition-transform shadow-xl">팀 소개 보기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Introduction -->
+    <section id="team" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-black mb-8 text-gray-900 leading-tight">
+                        우리는 <span class="text-brand-orange underline decoration-brand-green underline-offset-8">팀 탱자</span>입니다.
+                    </h2>
+                    <div class="space-y-6 text-lg text-gray-600 leading-relaxed font-medium">
+                        <p>작가의 창작은 때로 외롭고 고된 과정입니다. 우리는 기술이 그 과정을 대신하기보다, 작가의 뒤에서 든든하게 밀어주는 역할을 해야 한다고 믿습니다.</p>
+                        <p>귀여운 고양이처럼, 작가님 곁에서 기분 좋은 자극과 실질적인 도움을 주는 가장 친근한 창작 파트너가 되는 것이 우리의 목표입니다.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div id="members" class="bg-orange-50 p-8 rounded-[40px] border-2 border-brand-orange/20">
+                        <div class="text-4xl mb-4">🎨</div>
+                        <h4 class="font-bold text-gray-900">멤버 소개</h4>
+                        <p class="text-sm text-gray-500 mt-2">창의적인 아이디어를 코드로 옮기는 팀원들입니다.</p>
+                    </div>
+                    <div id="learning" class="bg-green-50 p-8 rounded-[40px] border-2 border-brand-green/20">
+                        <div class="text-4xl mb-4">📝</div>
+                        <h4 class="font-bold text-gray-900">학습지 소개</h4>
+                        <p class="text-sm text-gray-500 mt-2">집필 역량을 키워줄 다양한 학습 콘텐츠를 준비했습니다.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-[40px] border-2 border-gray-100 col-span-2 flex items-center gap-6">
+                        <div class="w-20 h-20 bg-brand-orange rounded-3xl flex items-center justify-center text-3xl">🐱</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">팀의 마스코트</h4>
+                            <p class="text-sm text-gray-500 mt-1">탱자의 모든 도구에는 작가를 응원하는 마음이 담겨 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="py-32 px-6 bg-orange-50/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-black text-gray-900 mb-4 tracking-tight">탱자의 집필 도구함</h2>
+                <p class="text-gray-500 font-medium">이미지에서 소개된 그 도구들을 직접 경험해보세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Tool 1: 카라만다린 -->
+                <div class="tool-card bg-white p-10 rounded-[48px] border-4 border-brand-orange shadow-lg flex flex-col items-center text-center">
+                    <div class="w-32 h-32 bg-brand-orange rounded-full mb-8 flex items-center justify-center text-5xl shadow-inner text-white">
+                        🐱
+                    </div>
+                    <span class="px-4 py-1 bg-orange-100 text-brand-orange text-xs font-black rounded-full mb-4">AI ASSISTANT</span>
+                    <h3 class="text-3xl font-black mb-4">카라만다린</h3>
+                    <p class="text-gray-600 mb-8 font-medium leading-relaxed">
+                        "당신의 웹소설 집필을 도와드리는 Ai 도우미"<br>
+                        막힌 전개를 뚫어주고 캐릭터 설정을 도와주는 똑똑한 어시스턴트입니다.
+                    </p>
+                    <button class="mt-auto px-8 py-4 bg-gray-900 text-white rounded-2xl font-bold hover:bg-brand-green transition-colors">지금 사용해보기</button>
+                </div>
+
+                <!-- Tool 2: 만다린 -->
+                <div class="tool-card bg-white p-10 rounded-[48px] border-4 border-brand-green shadow-lg flex flex-col items-center text-center">
+                    <div class="w-32 h-32 bg-brand-green rounded-full mb-8 flex items-center justify-center text-5xl shadow-inner text-white">
+                        🏃
+                    </div>
+                    <span class="px-4 py-1 bg-green-100 text-brand-green text-xs font-black rounded-full mb-4">SPEED BOOSTER</span>
+                    <h3 class="text-3xl font-black mb-4">만다린</h3>
+                    <p class="text-gray-600 mb-8 font-medium leading-relaxed">
+                        "앞만 보고 가세요. 뒤로 갈 수 없어요!"<br>
+                        당신의 집필 속도를 책임질 든든한 도우미. 백스페이스는 잊으세요.
+                    </p>
+                    <button class="mt-auto px-8 py-4 bg-gray-900 text-white rounded-2xl font-bold hover:bg-brand-orange transition-colors">지금 사용해보기</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Suggestion Section Placeholder -->
+    <section id="suggestions" class="py-32 px-6">
+        <div class="max-w-3xl mx-auto bg-white rounded-[40px] p-12 border-2 border-orange-100 text-center shadow-sm">
+            <div class="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6">📬</div>
+            <h2 class="text-3xl font-black mb-4">건의함</h2>
+            <p class="text-gray-500 mb-8 font-medium">더 필요한 도구가 있나요? 혹은 불편한 점이 있으신가요?<br>팀 탱자는 여러분의 목소리를 기다립니다.</p>
+            <div class="flex flex-col gap-4">
+                <textarea class="w-full p-6 bg-orange-50/30 rounded-3xl border-2 border-transparent focus:border-brand-orange focus:bg-white outline-none transition-all resize-none" rows="4" placeholder="탱자에게 전하고 싶은 이야기를 적어주세요."></textarea>
+                <button class="w-full py-5 bg-brand-orange text-white rounded-3xl font-black text-lg hover:opacity-90 transition-opacity shadow-lg">의견 보내기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-orange-100 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+                <!-- 로고 -->
+                <a href="#home" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    <div class="w-6 h-6 bg-brand-green rounded flex items-center justify-center text-[10px]">🍀</div>
+                    <span class="text-xl font-black tracking-tighter text-gray-900">탱자.</span>
+                </a>
+
+                <!-- SNS 아이콘 -->
+                <div class="flex gap-4">
+                    <a href="#" target="_blank" class="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:text-[#E1306C] hover:bg-pink-50 transition-all" title="Instagram">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" target="_blank" class="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:text-[#FF0000] hover:bg-red-50 transition-all" title="YouTube">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    </a>
+                </div>
+
+                <!-- 푸터 메뉴 -->
+                <div class="flex gap-8 text-sm font-bold text-gray-400">
+                    <a href="#" class="hover:text-brand-orange transition-colors">개인정보처리방침</a>
+                    <a href="#" class="hover:text-brand-orange transition-colors">이용약관</a>
+                    <a href="#suggestions" class="hover:text-brand-orange transition-colors">문의하기</a>
+                </div>
+            </div>
+            <div class="text-center text-gray-300 text-xs">
+                © 2024 Team Taeja. 모든 도구는 작가들의 더 나은 창작 환경을 위해 만들어졌습니다.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const body = document.body;
+            const backdrop = document.getElementById('menu-backdrop');
+            const isOpen = body.classList.contains('menu-open');
+
+            if (isOpen) {
+                body.classList.remove('menu-open');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            } else {
+                body.classList.add('menu-open');
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            }
+        }
+    </script>
+</body>
+</html>
